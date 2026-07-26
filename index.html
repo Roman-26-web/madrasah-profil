@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="siteTitleTag">Madrasah Ceria Bangsa - Portal Informasi & Pendaftaran Sekolah Islami Modern</title>
+  <meta name="description" id="siteMetaDesc" content="Portal Resmi Madrasah Modern (MI, MTs, MA) Berkarakter Islami, Cerdas, dan Berprestasi.">
+  <meta name="author" content="Madrasah Admin">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Poppins & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #f4fbf7;            /* Mint Clean Fresh */
+      --bg-surface: #ffffff;
+      --bg-subtle: #ecfdf5;          /* Soft Mint Light */
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #d1fae5;
+      
+      /* Warna Madrasah Cerah & Segar */
+      --primary: #16a34a;           /* Fresh Emerald Green */
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      
+      --secondary: #0284c7;         /* Sky Aqua */
+      --secondary-light: #e0f2fe;
+      
+      --accent-yellow: #f59e0b;     /* Bright Amber Gold */
+      --accent-yellow-light: #fef3c7;
+      
+      --accent-orange: #f97316;     /* Bright Warm Terracotta */
+      --accent-orange-light: #ffedd5;
+      
+      --accent-pink: #10b981;       /* Mint Green Accent */
+      --accent-pink-light: #d1fae5;
+      --accent-purple: #2563eb;     /* Royal Blue Accent */
+
+      --card-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #062016;
+      --bg-surface: #0e3022;
+      --bg-subtle: #0e3022;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1c4d37;
+      --primary-light: rgba(22, 163, 74, 0.25);
+      --secondary-light: rgba(2, 132, 199, 0.25);
+      --accent-yellow-light: rgba(245, 158, 11, 0.25);
+      --accent-orange-light: rgba(249, 115, 22, 0.25);
+      --accent-pink-light: rgba(16, 185, 129, 0.25);
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.3px;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-padding {
+      padding: clamp(35px, 6vw, 75px) 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: clamp(25px, 5vw, 45px);
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .section-title h2::after {
+      content: '';
+      display: block;
+      width: 65%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-yellow), var(--secondary));
+      margin: 8px auto 0;
+      border-radius: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+      max-width: 70ch;
+      margin: 0 auto;
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #dcfce7 0%, #e0f2fe 50%, #fef3c7 100%);
+      padding: clamp(30px, 5vw, 50px) 20px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 35px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.08);
+      border: 2px dashed rgba(22, 163, 74, 0.25);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .breadcrumb {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: clamp(0.88rem, 1.3vw, 0.98rem);
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.15);
+      min-height: 46px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e 0%, var(--primary) 100%);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #38bdf8 0%, var(--secondary) 100%);
+      color: #fff;
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #fbbf24 0%, var(--accent-yellow) 100%);
+      color: #713f12;
+      font-weight: 700;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .status-badge-open {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge-closed {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #15803d 0%, #16a34a 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      padding: 8px 0;
+    }
+
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .running-text-wrapper {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-grow: 1;
+      background: rgba(255,255,255,0.18);
+      border-radius: 20px;
+      padding: 4px 14px;
+      min-width: 200px;
+    }
+
+    .running-text-badge {
+      background: #fbbf24;
+      color: #713f12;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      letter-spacing: 0.3px;
+    }
+
+    marquee {
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .theme-toggle, .admin-btn {
+      cursor: pointer;
+      background: rgba(255,255,255,0.22);
+      border: none;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      font-weight: 600;
+    }
+
+    .theme-toggle:hover, .admin-btn:hover {
+      background: rgba(255,255,255,0.38);
+    }
+
+    .header {
+      background-color: var(--bg-surface);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(22, 163, 74, 0.12);
+      transition: var(--transition);
+    }
+
+    .navbar-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: clamp(40px, 4.5vw, 50px);
+      height: clamp(40px, 4.5vw, 50px);
+      object-fit: contain;
+      border-radius: 50%;
+      border: 3px solid #f59e0b;
+      background: #fff;
+    }
+
+    .nav-bar-container {
+      width: 100%;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
+      border-top: 3px solid #f59e0b;
+      border-bottom: 3px solid #f97316;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .nav-link {
+      flex: 1;
+      text-align: center;
+      font-weight: 600;
+      color: #ffffff;
+      padding: 13px 18px;
+      font-size: clamp(0.88rem, 1.1vw, 1rem);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+      border-left: 1px solid rgba(0, 0, 0, 0.1);
+      position: relative;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-link:first-child { border-left: none; }
+    .nav-link:last-child { border-right: none; }
+
+    .nav-link:hover {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.25);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .nav-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fef3c7 50%, #e0f2fe 100%);
+      padding: clamp(45px, 7vw, 75px) 0;
+      border-bottom-left-radius: clamp(24px, 5vw, 50px);
+      border-bottom-right-radius: clamp(24px, 5vw, 50px);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(30px, 5vw, 60px);
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.1);
+      margin-bottom: 15px;
+      border: 1px solid var(--primary-light);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero-text p {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      color: #475569;
+      margin-bottom: 30px;
+      max-width: 65ch;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: clamp(16px, 3vw, 28px);
+      box-shadow: 0 15px 35px rgba(22, 163, 74, 0.15);
+      border: 6px solid #ffffff;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: -35px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      padding: clamp(22px, 3vw, 28px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 5px;
+    }
+
+    .feature-card:nth-child(1)::before { background: var(--primary); }
+    .feature-card:nth-child(2)::before { background: var(--secondary); }
+    .feature-card:nth-child(3)::before { background: var(--accent-yellow); }
+    .feature-card:nth-child(4)::before { background: var(--accent-orange); }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.6rem;
+    }
+
+    .icon-1 { background: var(--primary-light); color: var(--primary); }
+    .icon-2 { background: var(--secondary-light); color: var(--secondary); }
+    .icon-3 { background: var(--accent-yellow-light); color: #b45309; }
+    .icon-4 { background: var(--accent-orange-light); color: var(--accent-orange); }
+
+    .feature-card h3 {
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      font-size: clamp(0.85rem, 1.1vw, 0.92rem);
+      color: var(--text-muted);
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #16a34a 0%, #0284c7 100%);
+      color: #fff;
+      padding: clamp(35px, 5vw, 55px) 30px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      margin: 40px 0;
+      box-shadow: 0 15px 35px rgba(22, 163, 74, 0.18);
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .cta-banner p {
+      max-width: 65ch;
+      margin: 0 auto 25px;
+      opacity: 0.95;
+      font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: clamp(25px, 5vw, 50px);
+      align-items: center;
+    }
+
+    .welcome-img img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      border: 4px solid var(--primary-light);
+    }
+
+    .welcome-content h3 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .principal-title {
+      color: var(--accent-yellow);
+      font-weight: 600;
+      margin-bottom: 14px;
+      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .vm-card {
+      background: var(--bg-surface);
+      padding: clamp(22px, 3vw, 30px);
+      border-radius: var(--radius-md);
+      border-left: 5px solid var(--primary);
+      box-shadow: var(--card-shadow);
+    }
+
+    .news-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 25px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .news-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    .news-img {
+      height: 190px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .news-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .news-meta {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+      margin-bottom: 10px;
+      color: var(--text-main);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .news-excerpt {
+      font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      flex-grow: 1;
+      max-width: 60ch;
+    }
+
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .alumni-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 25px 20px;
+      box-shadow: var(--card-shadow);
+      border: 2px solid var(--bg-subtle);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .alumni-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-light);
+    }
+
+    .alumni-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-yellow-light);
+      color: #b45309;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .alumni-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 10px auto 15px;
+      border: 4px solid var(--primary-light);
+    }
+
+    .alumni-name {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .alumni-school {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .alumni-quote {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .gallery-filter {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 22px;
+      border-radius: 25px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: clamp(0.85rem, 1.1vw, 0.92rem);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 210px;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      border: 3px solid #ffffff;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 163, 74, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.6rem;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .teacher-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      text-align: center;
+      padding: 25px 18px;
+      box-shadow: var(--card-shadow);
+      border: 2px solid var(--bg-subtle);
+      transition: var(--transition);
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-light);
+    }
+
+    .teacher-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      border: 4px solid var(--primary-light);
+    }
+
+    .teacher-name {
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      margin-bottom: 4px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .teacher-role {
+      font-size: clamp(0.82rem, 1.1vw, 0.9rem);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .ppdb-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(25px, 4vw, 45px);
+      box-shadow: var(--card-shadow);
+      border: 2px solid var(--primary-light);
+    }
+
+    .ppdb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(25px, 5vw, 50px);
+    }
+
+    .step-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background: var(--secondary);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus { border-color: var(--primary); }
+
+    .faq-accordion {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      border: 2px solid var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .faq-header {
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    }
+
+    .faq-body {
+      padding: 0 22px 18px;
+      display: none;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 14px;
+      font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+      max-width: 75ch;
+    }
+
+    .faq-item.open .faq-body { display: block; }
+
+    .toast-container {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      min-width: 280px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-left: 5px solid var(--primary);
+      animation: slideInRight 0.3s ease forwards;
+    }
+
+    .toast-item.toast-error { border-left-color: #ef4444; }
+    .toast-item.toast-error i { color: #ef4444; }
+    .toast-item.toast-success i { color: var(--primary); }
+
+    .toast-item.hide {
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.3s ease;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .footer {
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border-color);
+      padding-top: clamp(40px, 6vw, 60px);
+      padding-bottom: 25px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1.1fr 1.5fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      margin-top: 14px;
+      font-size: 0.9rem;
+      max-width: 40ch;
+    }
+
+    .footer-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .footer-links li { margin-bottom: 10px; }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: var(--transition);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-left: 6px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 15px rgba(37,211,102,0.4);
+      z-index: 997;
+      transition: var(--transition);
+    }
+
+    .floating-wa:hover { transform: scale(1.1); }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 88px;
+      right: 25px;
+      background: var(--primary);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 997;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      padding: 20px;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 920px;
+      max-height: 88vh;
+      border-radius: var(--radius-lg);
+      overflow-y: auto;
+      padding: clamp(22px, 4vw, 35px);
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-tab-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .admin-table th { background: var(--bg-subtle); }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+
+    @media (max-width: 992px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid, .welcome-grid, .ppdb-grid { grid-template-columns: 1fr; }
+      .hero-img { order: -1; }
+      .mobile-toggle { display: block; }
+
+      .nav-bar-container {
+        background: transparent;
+        box-shadow: none;
+        border: none;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 290px;
+        height: 100vh;
+        background: var(--bg-surface);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 85px 20px 30px;
+        transition: var(--transition);
+        box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+        z-index: 999;
+        gap: 6px;
+      }
+
+      .nav-menu.active { right: 0; }
+
+      .nav-link {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 1.02rem;
+        color: var(--text-main);
+        text-align: left;
+        border: none;
+        border-radius: 10px;
+        text-shadow: none;
+        justify-content: flex-start;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        background: var(--primary-light);
+        color: var(--primary);
+        box-shadow: none;
+      }
+
+      .footer-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .top-bar-content { flex-direction: column; align-items: stretch; }
+      .top-actions { margin-left: 0; justify-content: space-between; }
+      .hero-buttons { flex-direction: column; }
+      .hero-buttons .btn { width: 100%; }
+      .gallery-grid, .teacher-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 420px) {
+      .gallery-grid, .teacher-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notifications Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="running-text-wrapper">
+        <span class="running-text-badge" id="runningBadgeSpan">
+          <i class="fas fa-mosque" id="runningBadgeIcon"></i> <span id="runningBadgeText">INFO MADRASAH</span>
+        </span>
+        <marquee id="runningTextDisplay" behavior="scroll" direction="left">
+          Selamat Datang di Portal Resmi Madrasah Ceria Bangsa - Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran Ini Telah Dibuka! Segera Daftar!
+        </marquee>
+      </div>
+      <div class="top-actions">
+        <span id="digitalClock" style="font-weight: 600;"><i class="far fa-clock"></i> 00:00</span>
+        <button class="theme-toggle" id="themeToggleBtn" title="Ganti Mode Tampilan">
+          <i class="fas fa-moon"></i> <span id="themeText">Dark</span>
+        </button>
+        <button class="admin-btn" id="openAdminLoginBtn">
+          <i class="fas fa-user-lock"></i> Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMobileNav(false)"></div>
+
+  <header class="header">
+    <div class="container navbar-header-top">
+      <div class="brand" onclick="navigateTo('home')">
+        <img id="siteLogoImg" src="https://picsum.photos/seed/paudlogo/100/100" alt="Logo Madrasah" onerror="this.onerror=null; this.src='https://picsum.photos/seed/paudlogo/100/100';">
+        <span id="siteNameBrand">Madrasah Ceria Bangsa</span>
+      </div>
+
+      <div class="mobile-toggle" id="mobileNavToggle" onclick="toggleMobileNav(true)">
+        <i class="fas fa-bars"></i> Menu
+      </div>
+    </div>
+
+    <div class="nav-bar-container">
+      <div class="container">
+        <nav class="nav-menu" id="navMenu">
+          <a class="nav-link active" onclick="navigateTo('home')"><i class="fas fa-home"></i> Home</a>
+          <a class="nav-link" onclick="navigateTo('profil')"><i class="fas fa-mosque"></i> Profil</a>
+          <a class="nav-link" onclick="navigateTo('guru')"><i class="fas fa-chalkboard-teacher"></i> Guru & Staf</a>
+          <a class="nav-link" onclick="navigateTo('ppdb')"><i class="fas fa-user-graduate"></i> Siswa (PPDB)</a>
+          <a class="nav-link" onclick="navigateTo('alumni')"><i class="fas fa-graduation-cap"></i> Alumni</a>
+          <a class="nav-link" onclick="navigateTo('galeri')"><i class="fas fa-images"></i> Fitur</a>
+          <a class="nav-link" onclick="navigateTo('faq')"><i class="fas fa-envelope"></i> Email / Kontak</a>
+          <div id="dynamicNavLinks" style="display:flex; flex-direction:inherit; width:100%;"></div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- PAGE 1: BERANDA -->
+    <div id="view-home" class="page-view active">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <div class="hero-badge" id="heroBadgeContainer">
+              <i id="heroBadgeIcon" class="fas fa-star-and-crescent" style="color: var(--accent-yellow);"></i> 
+              <span id="heroBadgeText">Madrasah Modern, Unggul & Berkarakter Islami</span>
+            </div>
+            <h1 id="heroTitle">Mewujudkan Generasi Cerdas, Berakhlaqul Karimah & Berprestasi Global</h1>
+            <p id="heroSubtitle">Selamat datang di Madrasah Ceria Bangsa. Lembaga pendidikan terpadu yang memadukan keunggulan ilmu keislaman, akademik, dan teknologi modern.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-orange" onclick="navigateTo('ppdb')"><i class="fas fa-user-plus"></i> Daftar PPDB Online</button>
+              <button class="btn btn-outline" onclick="navigateTo('profil')"><i class="fas fa-search"></i> Pelajari Profil</button>
+            </div>
+          </div>
+          <div class="hero-img">
+            <img id="heroBannerImg" src="https://picsum.photos/seed/kidslearning/600/400" alt="Kegiatan Belajar Modern Madrasah" onerror="this.onerror=null; this.src='https://picsum.photos/seed/kidslearning/600/400';">
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top: 20px;">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon icon-1"><i class="fas fa-book-quran"></i></div>
+            <h3>Pendidikan Qur'ani</h3>
+            <p>Program tahfizh Al-Qur'an, pembiasaan ibadah harian, dan kajian keislaman.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-2"><i class="fas fa-laptop-code"></i></div>
+            <h3>Digital Classroom</h3>
+            <p>Kurikulum interaktif berbasis teknologi modern dan eksplorasi sains.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-3"><i class="fas fa-award"></i></div>
+            <h3>Guru Berpengalaman</h3>
+            <p>Pendidik tersertifikasi, mumpuni dalam keilmuan umum dan keagamaan.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-4"><i class="fas fa-building"></i></div>
+            <h3>Fasilitas Lengkap</h3>
+            <p>Ruang ber-AC, laboratorium sains/komputer, perpustakaan, & lapangan olahraga.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding container">
+        <div class="welcome-grid">
+          <div class="welcome-img">
+            <img id="homePrincipalImg" src="https://picsum.photos/seed/principal/400/450" alt="Foto Kepala Madrasah" onerror="this.onerror=null; this.src='https://picsum.photos/seed/principal/400/450';">
+          </div>
+          <div class="welcome-content">
+            <span style="color: var(--primary); font-weight: 700; font-size:0.9rem; letter-spacing:1px;">SAMBUTAN KEPALA MADRASAH</span>
+            <h3 id="homePrincipalName" style="margin-top: 4px;">Dr. Hj. Siti Rahmah, M.Pd.I.</h3>
+            <p id="homePrincipalSpeech" style="color: var(--text-muted); margin: 12px 0;">
+              "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di Madrasah Ceria Bangsa. Kami berkomitmen menyelenggarakan pendidikan berkualitas tinggi yang menyeimbangkan antara ilmu pengetahuan umum dan nilai-nilai Al-Qur'an..."
+            </p>
+            <button class="btn btn-primary" onclick="navigateTo('profil')"><i class="fas fa-arrow-right"></i> Baca Selengkapnya</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding" style="background-color: var(--bg-subtle);">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="homeNewsTitle">Berita & Kegiatan Terkini</h2>
+            <p id="homeNewsSubtitle">Momen dan kabar informasi terbaru di Madrasah Ceria Bangsa</p>
+          </div>
+
+          <div class="news-grid" id="homeNewsPreview"></div>
+
+          <div style="text-align: center; margin-top: 35px;">
+            <button class="btn btn-outline" onclick="navigateTo('berita')"><i class="fas fa-newspaper"></i> Lihat Semua Berita</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="cta-banner">
+          <h2>Pendaftaran Murid / Santri Baru Telah Dibuka!</h2>
+          <p>Mari bergabung menjadi bagian dari keluarga besar Madrasah Ceria Bangsa. Kuota terbatas!</p>
+          <button class="btn btn-orange" onclick="navigateTo('ppdb')"><i class="fas fa-file-signature"></i> Daftar PPDB Sekarang</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: PROFIL SEKOLAH -->
+    <div id="view-profil" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Profil Madrasah</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Profil</span></div>
+      </div>
+
+      <div class="welcome-grid" style="margin-bottom: 40px;">
+        <div class="welcome-img">
+          <img id="profilPrincipalImg" src="https://picsum.photos/seed/principal/400/450" alt="Foto Kepala Madrasah" onerror="this.onerror=null; this.src='https://picsum.photos/seed/principal/400/450';">
+        </div>
+        <div class="welcome-content">
+          <h3>Sambutan Kepala Madrasah</h3>
+          <p class="principal-title" id="profilPrincipalName">Dr. Hj. Siti Rahmah, M.Pd.I.</p>
+          <div id="profilPrincipalSpeech" style="color: var(--text-muted); line-height: 1.8;"></div>
+        </div>
+      </div>
+
+      <div class="vm-grid">
+        <div class="vm-card">
+          <h4 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 10px;"><i class="fas fa-eye"></i> Visi Kami</h4>
+          <p id="visionText" style="color: var(--text-muted);">Menjadi lembaga pendidikan Islami unggulan dalam membentuk peserta didik yang cerdas, berkepribadian Qur'ani, mandiri, dan berdaya saing global.</p>
+        </div>
+        <div class="vm-card" style="border-left-color: var(--secondary);">
+          <h4 style="color: var(--secondary); font-size: 1.3rem; margin-bottom: 10px;"><i class="fas fa-bullseye"></i> Misi Kami</h4>
+          <div id="missionText" style="color: var(--text-muted);">
+            1. Menyelenggarakan pembelajaran Islami berbasis ilmu pengetahuan & teknologi modern.<br>
+            2. Menanamkan adab, akhlak mulia, serta pemahaman Al-Qur'an & As-Sunnah secara konsisten.<br>
+            3. Memfasilitasi sarana dan prasarana pendukung minat bakat akademik maupun non-akademik.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: BERITA & ARTIKEL -->
+    <div id="view-berita" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Berita & Informasi</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Berita</span></div>
+      </div>
+
+      <div class="news-controls">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="newsSearchInput" placeholder="Cari berita..." onkeyup="filterNews()">
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Arsip Informasi Madrasah</div>
+      </div>
+
+      <div class="news-grid" id="newsGridDisplay"></div>
+    </div>
+
+    <!-- PAGE 4: GALERI -->
+    <div id="view-galeri" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Galeri Foto & Fitur Madrasah</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Fitur</span></div>
+      </div>
+
+      <div class="gallery-filter">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+        <button class="filter-btn" onclick="filterGallery('kegiatan', this)">Kegiatan</button>
+        <button class="filter-btn" onclick="filterGallery('fasilitas', this)">Fasilitas</button>
+        <button class="filter-btn" onclick="filterGallery('prestasi', this)">Prestasi</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGridDisplay"></div>
+    </div>
+
+    <!-- PAGE 5: GURU & STAF -->
+    <div id="view-guru" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Bapak / Ibu Guru & Staf Pendidik</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Guru & Staf</span></div>
+      </div>
+
+      <div class="teacher-grid" id="teachersGridDisplay"></div>
+    </div>
+
+    <!-- PAGE 6: PPDB ONLINE -->
+    <div id="view-ppdb" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Pendaftaran PPDB Online (Data Siswa)</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Siswa</span></div>
+      </div>
+
+      <div class="ppdb-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; padding-bottom: 15px; border-bottom: 2px dashed var(--border-color);">
+          <div>
+            <span id="ppdbStatusBadge" class="status-badge-open"><i class="fas fa-check-circle"></i> Status PPDB: DIBUKA</span>
+          </div>
+          <a id="ppdbBrosurLink" href="#" target="_blank" class="btn btn-outline" style="font-size: 0.85rem; padding: 8px 18px;">
+            <i class="fas fa-file-pdf"></i> Download Brosur PPDB
+          </a>
+        </div>
+
+        <div id="ppdbNoticeBox" style="background: var(--bg-subtle); padding: 14px 18px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid var(--primary); font-weight: 500; font-size: 0.95rem; color: var(--primary-dark);">
+          <i class="fas fa-bullhorn" style="margin-right: 6px; color: var(--accent-yellow);"></i> <span id="ppdbNoticeText">Pendaftaran Murid/Santri Baru Tahun Ajaran Ini Resmi Dibuka!</span>
+        </div>
+
+        <div class="ppdb-grid">
+          <div>
+            <h3 style="color: var(--secondary); font-size: clamp(1.4rem, 2.5vw, 1.8rem); margin-bottom: 14px;">Alur & Syarat Pendaftaran</h3>
+            
+            <div id="ppdbStepsContainer" style="margin-bottom: 25px;"></div>
+
+            <div style="margin-top: 25px; padding: 18px; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <h4 style="color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-clipboard-list" style="color: var(--secondary);"></i> Dokumen & Syarat Pendaftaran
+              </h4>
+              <ul id="ppdbSyaratList" style="list-style-type: disc; padding-left: 20px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.7;"></ul>
+            </div>
+
+            <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #ecfdf5 0%, #fef3c7 100%); border-radius: var(--radius-md); border: 2px dashed var(--primary); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);">
+              <h4 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                <i class="fab fa-google" style="color: #ea4335;"></i> Formulir Pendaftaran Lengkap (Google Form)
+              </h4>
+              <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 14px; line-height: 1.5;">
+                Ingin mengisi biodata calon siswa/santri, riwayat akademik, dan unggah dokumen pendukung secara terperinci? Silakan isi formulir resmi via Google Form.
+              </p>
+              <a id="ppdbGoogleFormLink" href="#" target="_blank" class="btn btn-primary" style="font-size: 0.88rem; padding: 10px 20px;">
+                <i class="fas fa-external-link-alt"></i> Buka Google Form Lengkap
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 1.25rem; color: var(--primary); margin-bottom: 16px;"><i class="fas fa-edit"></i> Formulir Cepat Murid Baru</h4>
+            <form id="ppdbForm" onsubmit="submitPPDB(event)">
+              <div class="form-group">
+                <label>Nama Lengkap Calon Siswa/Santri</label>
+                <input type="text" id="ppdbNamaAnak" class="form-control" required placeholder="Contoh: Ananda Rizky Pratama">
+              </div>
+              <div class="form-group">
+                <label>Tempat, Tanggal Lahir</label>
+                <input type="text" id="ppdbTTL" class="form-control" required placeholder="Contoh: Jakarta, 12 Mei 2012">
+              </div>
+              <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select id="ppdbJK" class="form-control">
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nama Orang Tua / Wali</label>
+                <input type="text" id="ppdbNamaOrtu" class="form-control" required placeholder="Nama Ayah / Ibu / Wali">
+              </div>
+              <div class="form-group">
+                <label>Nomor WhatsApp Ortu / Siswa</label>
+                <input type="tel" id="ppdbWaOrtu" class="form-control" required placeholder="081234567890">
+              </div>
+              <button type="submit" id="ppdbSubmitBtn" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+                <i class="fab fa-whatsapp"></i> Kirim Form Pendaftaran Cepat
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 7: ALUMNI -->
+    <div id="view-alumni" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Jejaring Alumni & Kesan Alumni</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Alumni</span></div>
+      </div>
+
+      <div class="news-controls">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="alumniSearchInput" placeholder="Cari nama alumni..." onkeyup="filterAlumni()">
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">Portal Kebanggaan Alumni</div>
+      </div>
+
+      <div class="alumni-grid" id="alumniGridDisplay"></div>
+    </div>
+
+    <!-- PAGE 8: EMAIL, KONTAK & FAQ -->
+    <div id="view-faq" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Email, Kontak & Tanya Jawab (FAQ)</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Email & FAQ</span></div>
+      </div>
+
+      <div class="ppdb-card" style="margin-bottom: 35px; border-color: var(--accent-yellow-light);">
+        <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 18px;"><i class="fas fa-address-book"></i> Informasi Kontak & Operasional</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px;">
+          <div>
+            <h4 style="color: var(--primary); margin-bottom: 6px; font-size: 1.05rem;"><i class="fas fa-map-marker-alt"></i> Alamat Madrasah</h4>
+            <p id="pageContactAddress" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-yellow); margin-bottom: 6px; font-size: 1.05rem;"><i class="fas fa-envelope"></i> Email Resmi</h4>
+            <p id="pageContactEmail" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          </div>
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 6px; font-size: 1.05rem;"><i class="fab fa-whatsapp"></i> WhatsApp / Kontak</h4>
+            <p id="pageContactPhone" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-purple); margin-bottom: 6px; font-size: 1.05rem;"><i class="far fa-clock"></i> Jam Operasional</h4>
+            <div id="pageOperatingHours" style="color: var(--text-muted); font-size: 0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-accordion" id="faqAccordionDisplay"></div>
+    </div>
+
+    <!-- PAGE 9: DYNAMIC CUSTOM PAGES -->
+    <div id="view-dynamic" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1 id="dynamicPageTitle">Halaman</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span id="dynamicBreadcrumb">Info</span></div>
+      </div>
+
+      <div id="dynamicPageBody" class="welcome-card" style="background: var(--bg-surface); padding: clamp(25px, 4vw, 40px); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); max-width: 900px; margin: 0 auto;"></div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand" onclick="navigateTo('home')">
+          <img id="footerLogoImg" src="https://picsum.photos/seed/paudlogo/100/100" alt="Logo Madrasah" onerror="this.onerror=null; this.src='https://picsum.photos/seed/paudlogo/100/100';">
+          <span id="footerSiteName">Madrasah Ceria Bangsa</span>
+        </div>
+        <p id="footerDesc">Lembaga Pendidikan Islami Modern yang berfokus pada pembentukan karakter unggul Qur'ani, kecerdasan akademik, dan keterampilan abad ke-21.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Tautan Cepat</h4>
+        <ul class="footer-links">
+          <li><a onclick="navigateTo('home')">Home</a></li>
+          <li><a onclick="navigateTo('profil')">Profil Madrasah</a></li>
+          <li><a onclick="navigateTo('guru')">Guru & Staf</a></li>
+          <li><a onclick="navigateTo('alumni')">Data Alumni</a></li>
+          <li><a onclick="navigateTo('ppdb')">Pendaftaran PPDB</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Jam Operasional</h4>
+        <ul class="footer-links" id="footerOperatingHours" style="color: var(--text-muted); font-size: 0.9rem;"></ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Kontak Kami</h4>
+        <ul class="footer-links" id="contactInfoList">
+          <li><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> <span id="contactAddress">Jl. Pendidikan No. 123, Kota Kita</span></li>
+          <li><i class="fas fa-envelope" style="color: var(--accent-yellow);"></i> <span id="contactEmail">info@madrasahceriabangsa.sch.id</span></li>
+          <li><i class="fab fa-whatsapp" style="color: var(--secondary);"></i> <span id="contactPhone">0812-3456-7890</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> <span id="copyrightSiteName">Madrasah Ceria Bangsa</span>. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <a href="#" id="waFloatBtn" class="floating-wa" target="_blank" title="Hubungi via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <div class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-content" style="max-width: 420px;">
+      <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+      <h3 style="text-align: center; color: var(--primary); margin-bottom: 20px;"><i class="fas fa-user-shield"></i> Login Admin CMS</h3>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label>Password Admin</label>
+          <input type="password" id="adminPasswordInput" class="form-control" placeholder="Masukkan Password (default: admin123)" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="adminDashboardModal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal('adminDashboardModal')">&times;</span>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap:10px;">
+        <h3 style="color: var(--primary); font-size: 1.35rem;"><i class="fas fa-cogs"></i> Panel Kontrol CMS Madrasah</h3>
+        <button class="btn btn-outline" style="padding: 5px 14px; font-size: 0.82rem;" onclick="adminLogout()">Logout</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('tabSettings', this)">Pengaturan Umum</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabBerita', this)">Kelola Berita</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabGaleri', this)">Kelola Galeri</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabGuru', this)">Kelola Guru</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabAlumni', this)"><i class="fas fa-graduation-cap"></i> Kelola Alumni</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabFAQ', this)"><i class="far fa-question-circle"></i> Kelola FAQ</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabPages', this)"><i class="fas fa-file-alt"></i> Halaman Dinamis</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabPPDB', this)"><i class="fas fa-user-graduate"></i> Pengaturan & Data PPDB</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabBackup', this)">Backup & Restore</button>
+      </div>
+
+      <div class="tab-content active" id="tabSettings">
+        <form onsubmit="saveGeneralSettings(event)">
+          <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: var(--primary); margin-bottom: 12px;"><i class="fas fa-sliders-h"></i> Identitas & Tampilan Utama</h4>
+            <div class="form-group">
+              <label>Nama Madrasah / Sekolah</label>
+              <input type="text" id="cmsSiteName" class="form-control">
+            </div>
+
+            <div style="background: #ffffff; padding: 14px; border-radius: 12px; border: 2px dashed var(--primary); margin-bottom: 15px;">
+              <h5 style="color: var(--primary-dark); margin-bottom: 10px;"><i class="fas fa-certificate" style="color: var(--accent-yellow);"></i> Pengaturan Badge Hero (Slogan Atas Judul Utama)</h5>
+              <div class="form-group">
+                <label>Teks Slogan / Badge Hero</label>
+                <input type="text" id="cmsHeroBadgeText" class="form-control" placeholder="Contoh: Madrasah Modern, Unggul & Berkarakter Islami">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Ikon Badge Hero (Class FontAwesome)</label>
+                <input type="text" id="cmsHeroBadgeIcon" class="form-control" placeholder="Contoh: fas fa-star-and-crescent atau fas fa-award">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Deskripsi Singkat Madrasah di Footer</label>
+              <textarea id="cmsFooterDesc" class="form-control" rows="3"></textarea>
+            </div>
+            
+            <div style="background: #ffffff; padding: 14px; border-radius: 12px; border: 2px dashed var(--accent-yellow); margin-bottom: 15px;">
+              <h5 style="color: #b45309; margin-bottom: 10px;"><i class="fas fa-star"></i> Pengaturan Badge Kuning (Bar Atas)</h5>
+              <div class="form-group">
+                <label>Teks Label Badge Kuning</label>
+                <input type="text" id="cmsBadgeText" class="form-control" placeholder="Contoh: INFO MADRASAH">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Ikon Badge Kuning (Class FontAwesome)</label>
+                <input type="text" id="cmsBadgeIcon" class="form-control" placeholder="Contoh: fas fa-mosque atau fas fa-star">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Running Text Informasi</label>
+              <input type="text" id="cmsRunningText" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>URL Logo Madrasah (Gambar)</label>
+              <input type="text" id="cmsSiteLogo" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>URL Banner Hero</label>
+              <input type="text" id="cmsHeroBanner" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Nama Kepala Madrasah</label>
+              <input type="text" id="cmsPrincipalName" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>URL Foto Kepala Madrasah</label>
+              <input type="text" id="cmsPrincipalImg" class="form-control" placeholder="https://...">
+            </div>
+            <div class="form-group">
+              <label>Sambutan Kepala Madrasah</label>
+              <textarea id="cmsPrincipalSpeech" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: var(--secondary); margin-bottom: 12px;"><i class="fas fa-envelope-open-text"></i> Kontak & Jam Operasional</h4>
+            <div class="form-group">
+              <label>Email Resmi Madrasah</label>
+              <input type="email" id="cmsContactEmail" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Nomor Telepon / Kontak Tampilan</label>
+              <input type="text" id="cmsContactPhone" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp Resmi untuk PPDB (Format: 6281234567890)</label>
+              <input type="text" id="cmsWaNumber" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Alamat Lengkap Madrasah</label>
+              <input type="text" id="cmsContactAddress" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Jam Operasional Madrasah (Tulis satu jadwal per baris)</label>
+              <textarea id="cmsOperatingHours" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: var(--accent-orange); margin-bottom: 12px;"><i class="fas fa-key"></i> Keamanan Admin</h4>
+            <div class="form-group">
+              <label>Ganti Password Admin</label>
+              <input type="text" id="cmsAdminPass" class="form-control" placeholder="Password Baru">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-save"></i> Simpan Seluruh Pengaturan</button>
+        </form>
+      </div>
+
+      <div class="tab-content" id="tabBerita">
+        <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; border: 2px dashed var(--primary); margin-bottom: 25px;">
+          <h4 style="color: var(--primary-dark); margin-bottom: 12px;"><i class="fas fa-heading"></i> Pengaturan Judul & Subtitle Berita (Beranda)</h4>
+          <div class="form-group">
+            <label>Judul Seksi Berita</label>
+            <input type="text" id="cmsNewsSectionTitle" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Kalimat Subtitle / Deskripsi Seksi Berita</label>
+            <input type="text" id="cmsNewsSectionSubtitle" class="form-control">
+          </div>
+          <button type="button" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.88rem;" onclick="saveNewsHeaderSettings()"><i class="fas fa-save"></i> Simpan Judul & Subtitle Seksi</button>
+        </div>
+
+        <h4 style="margin-bottom: 12px;">Tambah Berita Baru</h4>
+        <form onsubmit="saveNewsItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Judul Berita</label>
+            <input type="text" id="newsTitleInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>URL Gambar Thumbnail</label>
+            <input type="text" id="newsImgInput" class="form-control" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label>Isi Berita</label>
+            <textarea id="newsContentInput" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Simpan Berita</button>
+        </form>
+
+        <h4>Daftar Berita</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Judul</th><th>Tanggal</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="cmsNewsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabGaleri">
+        <h4 style="margin-bottom: 12px;">Tambah Foto Galeri</h4>
+        <form onsubmit="saveGalleryItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Judul Momen / Foto</label>
+            <input type="text" id="galTitleInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>URL Gambar</label>
+            <input type="text" id="galImgInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="galCatInput" class="form-control">
+              <option value="kegiatan">Kegiatan</option>
+              <option value="fasilitas">Fasilitas</option>
+              <option value="prestasi">Prestasi</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Tambah Foto</button>
+        </form>
+
+        <h4>Daftar Galeri</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Judul</th><th>Kategori</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="cmsGalleryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabGuru">
+        <h4 style="margin-bottom: 12px;">Tambah Data Guru</h4>
+        <form onsubmit="saveTeacherItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Nama Guru & Gelar</label>
+            <input type="text" id="teachNameInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Jabatan / Mata Pelajaran</label>
+            <input type="text" id="teachRoleInput" class="form-control" placeholder="Contoh: Guru Fiqih / Wali Kelas" required>
+          </div>
+          <div class="form-group">
+            <label>URL Foto Guru</label>
+            <input type="text" id="teachImgInput" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Tambah Guru</button>
+        </form>
+
+        <h4>Daftar Guru & Staf</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Nama</th><th>Jabatan / Mapel</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="cmsTeachersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabAlumni">
+        <h4 style="margin-bottom: 12px;">Tambah Data Alumni Baru</h4>
+        <form onsubmit="saveAlumniItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Nama Lengkap Alumni</label>
+            <input type="text" id="alumniNameInput" class="form-control" required placeholder="Contoh: Ananda Ahmad Rayhan">
+          </div>
+          <div class="form-group">
+            <label>Tahun Kelulusan</label>
+            <input type="number" id="alumniYearInput" class="form-control" required placeholder="Contoh: 2025">
+          </div>
+          <div class="form-group">
+            <label>Perguruan Tinggi / Tempat Kerja / Sekolah Lanjutan</label>
+            <input type="text" id="alumniSchoolInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>URL Foto Alumni</label>
+            <input type="text" id="alumniPhotoInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Pesan, Kesan / Testimoni</label>
+            <textarea id="alumniQuoteInput" class="form-control" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Simpan Alumni</button>
+        </form>
+
+        <h4>Daftar Alumni Terdaftar</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Nama</th><th>Tahun Lulus</th><th>Aktivitas Sekarang</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="cmsAlumniTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabFAQ">
+        <h4 style="margin-bottom: 12px;">Tambah Tanya Jawab (FAQ) Baru</h4>
+        <form onsubmit="saveFAQItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Pertanyaan</label>
+            <input type="text" id="faqQuestionInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Jawaban</label>
+            <textarea id="faqAnswerInput" class="form-control" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Simpan FAQ</button>
+        </form>
+
+        <h4>Daftar FAQ / Tanya Jawab</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th style="width: 35%;">Pertanyaan</th><th>Jawaban</th><th style="width: 80px;">Aksi</th></tr>
+            </thead>
+            <tbody id="cmsFAQTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabPages">
+        <h4 style="margin-bottom: 12px;">Buat Halaman Kustom Baru</h4>
+        <form onsubmit="saveDynamicPage(event)" style="margin-bottom: 25px; background: var(--bg-subtle); padding: 20px; border-radius: 14px; border: 1px solid var(--border-color);">
+          <div class="form-group">
+            <label>Judul Halaman (Muncul di Navigasi)</label>
+            <input type="text" id="pageTitleInput" class="form-control" required placeholder="Contoh: Ekstrakurikuler & Prestasi">
+          </div>
+
+          <div style="background: var(--bg-surface); padding: 16px; border-radius: 12px; border: 2px dashed var(--primary); margin-bottom: 16px;">
+            <h5 style="color: var(--primary-dark); margin-bottom: 10px; font-size: 0.98rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-image" style="color: var(--primary);"></i> Gambar Sampul / Banner Halaman (Opsional)
+            </h5>
+            
+            <div class="form-group">
+              <label style="font-size: 0.85rem;">Option A: Upload File Gambar dari Perangkat (Otomatis konversi)</label>
+              <input type="file" id="pageImageFileInput" accept="image/*" class="form-control" onchange="handlePageImageUpload(event)">
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="font-size: 0.85rem;">Option B: Tautan / URL Gambar Online</label>
+              <input type="text" id="pageImageInput" class="form-control" placeholder="https://..." oninput="updatePageImagePreview()">
+            </div>
+
+            <div id="pageImagePreviewBox" style="margin-top: 12px; display: none;">
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Pratinjau Gambar Sampul:</p>
+              <img id="pageImagePreview" src="" alt="Preview" style="max-height: 140px; border-radius: 8px; border: 1px solid var(--border-color);">
+            </div>
+          </div>
+
+          <div style="background: var(--bg-surface); padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px;">
+            <h5 style="color: var(--secondary); margin-bottom: 8px; font-size: 0.92rem; display: flex; align-items: center; gap: 6px;">
+              <i class="fas fa-file-image"></i> Helper: Sisipkan Gambar Tambahan ke Isi Konten Textarea
+            </h5>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+              <input type="file" id="contentImageFileInput" accept="image/*" class="form-control" style="flex: 1; min-width: 200px;">
+              <button type="button" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="insertImageToPageContent()">
+                <i class="fas fa-plus-circle"></i> Sisipkan Gambar ke HTML
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Isi Konten Halaman (HTML & Text)</label>
+            <textarea id="pageContentInput" class="form-control" rows="6" required placeholder="Tuliskan isi konten halaman di sini..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Buat & Simpan Halaman</button>
+        </form>
+
+        <h4>Daftar Halaman Kustom</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Judul Halaman</th><th>Gambar Sampul</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="cmsPagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabPPDB">
+        <div style="background: var(--bg-subtle); padding: 20px; border-radius: 14px; border: 2px dashed var(--primary); margin-bottom: 30px;">
+          <h4 style="color: var(--primary); margin-bottom: 14px;"><i class="fas fa-sliders-h"></i> Pengaturan PPDB</h4>
+          <form onsubmit="savePPDBSettings(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 15px;">
+              <div class="form-group">
+                <label>Status Pendaftaran PPDB</label>
+                <select id="cmsPpdbStatus" class="form-control">
+                  <option value="open">DIBUKA (Form Aktif)</option>
+                  <option value="closed">DITUTUP (Form Nonaktif)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>URL Brosur PPDB</label>
+                <input type="text" id="cmsPpdbBrosurUrl" class="form-control">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Teks Pengumuman PPDB</label>
+              <input type="text" id="cmsPpdbNotice" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label>Alur Pendaftaran (Format: Judul | Deskripsi)</label>
+              <textarea id="cmsPpdbSteps" class="form-control" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Dokumen & Syarat Pendaftaran (Tulis satu syarat per baris)</label>
+              <textarea id="cmsPpdbSyarat" class="form-control" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>URL Google Form Lengkap</label>
+              <input type="text" id="cmsGoogleFormUrl" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.9rem;">
+              <i class="fas fa-save"></i> Simpan Pengaturan PPDB
+            </button>
+          </form>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap:wrap; gap:8px;">
+          <h4 style="color: var(--primary);"><i class="fas fa-users"></i> Pendaftar PPDB Online Masuk</h4>
+          <button class="btn btn-outline" style="padding: 4px 12px; font-size: 0.82rem;" onclick="clearPPDBData()">Hapus Semua Data PPDB</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Nama Anak/Siswa</th><th>TTL</th><th>JK</th><th>Orang Tua/Wali</th><th>WhatsApp</th><th>Tanggal</th></tr>
+            </thead>
+            <tbody id="cmsPPDBTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tabBackup">
+        <h4 style="margin-bottom: 10px;">Backup & Restore Data Website (JSON)</h4>
+        <p style="color: var(--text-muted); font-size:0.9rem; margin-bottom: 18px;">Ekspor seluruh isi website ke file JSON atau impor file backup sebelumnya.</p>
+
+        <div style="display:flex; gap:12px; margin-bottom:22px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="exportDataJSON()"><i class="fas fa-download"></i> Ekspor Data JSON</button>
+        </div>
+
+        <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <label style="font-weight: 600; display: block; margin-bottom: 8px; font-size: 0.92rem;">Restore Data dari File JSON</label>
+          <input type="file" id="jsonFileInput" accept=".json" class="form-control" style="margin-bottom: 12px;">
+          <button class="btn btn-orange" onclick="importDataJSON()"><i class="fas fa-upload"></i> Impor Data Backup</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal" id="lightboxModal">
+    <div class="modal-content" style="max-width: 750px; text-align: center; background: transparent; box-shadow: none;">
+      <span class="modal-close" style="color: #fff; font-size: 1.5rem; background: rgba(0,0,0,0.5);" onclick="closeModal('lightboxModal')">&times;</span>
+      <img id="lightboxTargetImg" src="" class="lightbox-img" alt="Enlarged View">
+      <h4 id="lightboxCaption" style="color: #fff; margin-top: 15px; font-weight: 500;"></h4>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal">
+    <div class="modal-content" style="max-width: 420px; text-align: center;">
+      <span class="modal-close" onclick="closeModal('confirmModal')">&times;</span>
+      <div style="font-size: 3rem; color: #f59e0b; margin-bottom: 10px;"><i class="fas fa-exclamation-circle"></i></div>
+      <h3 style="margin-bottom: 10px; color: var(--text-main);" id="confirmTitle">Konfirmasi Tindakan</h3>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;" id="confirmMessage">Apakah Anda yakin?</p>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button class="btn btn-outline" style="padding: 8px 20px;" onclick="closeModal('confirmModal')">Batal</button>
+        <button class="btn btn-orange" style="padding: 8px 20px;" id="confirmActionBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* MEMORY STORE FOR SANDBOXED IFRAMES */
+    let memoryStore = null;
+
+    /* DEFAULT DATA STORE */
+    const defaultData = {
+      settings: {
+        siteName: "Madrasah Ceria Bangsa",
+        footerDesc: "Lembaga Pendidikan Islami Modern yang berfokus pada pembentukan karakter unggul Qur'ani, kecerdasan akademik, dan keterampilan abad ke-21.",
+        badgeText: "INFO MADRASAH",
+        badgeIcon: "fas fa-mosque",
+        heroBadgeText: "Madrasah Modern, Unggul & Berkarakter Islami",
+        heroBadgeIcon: "fas fa-star-and-crescent",
+        newsSectionTitle: "Berita & Kegiatan Terkini",
+        newsSectionSubtitle: "Momen dan kabar informasi terbaru di Madrasah Ceria Bangsa",
+        googleFormUrl: "https://docs.google.com/forms",
+        runningText: "Selamat Datang di Portal Resmi Madrasah Ceria Bangsa - Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran Ini Telah Dibuka! Segera Daftar!",
+        logoUrl: "https://picsum.photos/seed/paudlogo/100/100",
+        heroBannerUrl: "https://picsum.photos/seed/kidslearning/600/400",
+        principalName: "Dr. Hj. Siti Rahmah, M.Pd.I.",
+        principalImgUrl: "https://picsum.photos/seed/principal/400/450",
+        principalSpeech: "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di Madrasah Ceria Bangsa. Kami berkomitmen untuk menyelenggarakan pendidikan Islami berkualitas, mengasah potensi akademik dan spiritual peserta didik dari semua jenjang melalui lingkungan belajar Islami yang kondusif.",
+        waNumber: "6281234567890",
+        contactEmail: "info@madrasahceriabangsa.sch.id",
+        contactPhone: "0812-3456-7890",
+        contactAddress: "Jl. Pendidikan No. 123, Kota Kita",
+        operatingHours: "Senin - Kamis: 07.00 - 15.00\nJumat: 07.00 - 11.30\nSabtu - Minggu: Libur",
+        adminPass: "admin123",
+        ppdbStatus: "open",
+        ppdbNotice: "Pendaftaran Murid/Santri Baru Tahun Ajaran Ini Resmi Dibuka!",
+        ppdbSteps: "Pengisian Form | Isi data lengkap calon siswa/santri & orang tua.\nKonfirmasi WhatsApp | Kirim pesan verifikasi otomatis ke nomor panitia.\nPenyerahan Berkas | Membawa berkas administrasi ke sekretariat PPDB.",
+        ppdbSyarat: "Scan/Foto Akta Kelahiran\nScan/Foto Kartu Keluarga (KK)\nScan/Foto Ijazah / Surat Keterangan Lulus\nPasfoto berwarna 3x4 (2 lembar)",
+        ppdbBrosurUrl: "#"
+      },
+      news: [
+        {
+          id: 1,
+          title: "Pelaksanaan Musabaqah Tilawatil Qur'an & Olimpiade Sains",
+          date: "24 Juli 2026",
+          image: "https://picsum.photos/seed/outbound/400/250",
+          content: "Seluruh peserta didik mengikuti kegiatan pembinaan tahfizh Qur'an dan olimpiade sains madrasah terpadu."
+        },
+        {
+          id: 2,
+          title: "Pentas Seni Islam & Gelar Karya Proyek Penguatan Pelajar",
+          date: "15 Juli 2026",
+          image: "https://picsum.photos/seed/coloring/400/250",
+          content: "Siswa-siswi menampilkan berbagai unjuk bakat seni kebudayaan Islam dan pameran inovasi proyek siswa."
+        }
+      ],
+      gallery: [
+        { id: 1, title: "Pentas Seni & Kebudayaan Islam", category: "kegiatan", image: "https://picsum.photos/seed/stage/400/300" },
+        { id: 2, title: "Laboratorium Komputer & Sains Madrasah", category: "fasilitas", image: "https://picsum.photos/seed/classroom/400/300" },
+        { id: 3, title: "Juara Umum Kompetisi Sains Madrasah", category: "prestasi", image: "https://picsum.photos/seed/trophy/400/300" }
+      ],
+      teachers: [
+        { id: 1, name: "Dr. Hj. Siti Rahmah, M.Pd.I.", role: "Kepala Madrasah", image: "https://picsum.photos/seed/teacher1/200/200" },
+        { id: 2, name: "Ahmad Fauzi, S.Pd.I., M.Pd.", role: "Guru Fiqih & Al-Qur'an Hadits", image: "https://picsum.photos/seed/teacher2/200/200" },
+        { id: 3, name: "Rina Wijaya, S.Pd.", role: "Guru Matematika & IPA Integrasi", image: "https://picsum.photos/seed/teacher3/200/200" }
+      ],
+      alumni: [
+        {
+          id: 1,
+          name: "Ahmad Rayhan Pratama",
+          graduationYear: "2024",
+          currentSchool: "UIN Syarif Hidayatullah Jakarta",
+          photo: "https://picsum.photos/seed/alumni1/200/200",
+          quote: "Pendidikan karakter Islami dan akademis di Madrasah Ceria Bangsa memberikan fondasi moral yang sangat kuat!"
+        },
+        {
+          id: 2,
+          name: "Siti Aisyah Putri",
+          graduationYear: "2025",
+          currentSchool: "Universitas Indonesia (UI)",
+          photo: "https://picsum.photos/seed/alumni2/200/200",
+          quote: "Bapak dan Ibu guru sangat mendukung tahfizh dan eksplorasi minat ilmiah siswa. Terima kasih!"
+        }
+      ],
+      faqs: [
+        { q: "Apa saja jalur pendaftaran yang dibuka pada PPDB Madrasah tahun ini?", a: "Pendaftaran dibuka melalui Jalur Prestasi Tahfizh/Akademik, Jalur Zonasi/Kemitraan, dan Jalur Reguler." },
+        { q: "Apa saja jam operasional pembelajaran madrasah?", a: "Jam pembelajaran berlangsung dari Senin hingga Kamis pukul 07.00 - 15.00 WIB, dan Jumat pukul 07.00 - 11.30 WIB." }
+      ],
+      pages: [],
+      ppdbSubmissions: []
+    };
+
+    function showToast(message, type = 'success') {
+      try {
+        const toastContainer = document.getElementById('toastContainer');
+        if (!toastContainer) return;
+        const toast = document.createElement('div');
+        toast.className = `toast-item toast-${type}`;
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> <span>${message}</span>`;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      } catch (err) {
+        console.warn('Toast notice:', message);
+      }
+    }
+
+    function showConfirmModal(msg, onConfirm) {
+      safeSetText('confirmMessage', msg);
+      const btn = document.getElementById('confirmActionBtn');
+      if (btn) {
+        btn.onclick = () => {
+          closeModal('confirmModal');
+          if (typeof onConfirm === 'function') onConfirm();
+        };
+      }
+      const modal = document.getElementById('confirmModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function safeSetText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.innerText = text || '';
+    }
+
+    function safeSetSrc(id, src) {
+      const el = document.getElementById(id);
+      if (el) el.src = src || '';
+    }
+
+    function safeSetValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val || '';
+    }
+
+    function safeGetVal(id, fallback = '') {
+      const el = document.getElementById(id);
+      return (el && el.value !== undefined) ? el.value : fallback;
+    }
+
+    function safeGetSetting(s, key) {
+      if (s && s[key] !== undefined && s[key] !== null && s[key] !== '') {
+        return s[key];
+      }
+      return defaultData.settings[key] || '';
+    }
+
+    function getStoredData() {
+      if (memoryStore) return memoryStore;
+      try {
+        let raw = null;
+        try { raw = localStorage.getItem('paud_cms_data'); } catch(e) { raw = null; }
+        let data = null;
+        if (raw) {
+          try { data = JSON.parse(raw); } catch(e) { data = null; }
+        }
+        if (!data || typeof data !== 'object') {
+          data = JSON.parse(JSON.stringify(defaultData));
+        } else {
+          data.settings = Object.assign({}, defaultData.settings, data.settings || {});
+          data.news = Array.isArray(data.news) ? data.news : defaultData.news;
+          data.gallery = Array.isArray(data.gallery) ? data.gallery : defaultData.gallery;
+          data.teachers = Array.isArray(data.teachers) ? data.teachers : defaultData.teachers;
+          data.alumni = Array.isArray(data.alumni) ? data.alumni : defaultData.alumni;
+          data.faqs = Array.isArray(data.faqs) ? data.faqs : defaultData.faqs;
+          data.pages = Array.isArray(data.pages) ? data.pages : defaultData.pages;
+          data.ppdbSubmissions = Array.isArray(data.ppdbSubmissions) ? data.ppdbSubmissions : [];
+        }
+        memoryStore = data;
+        return memoryStore;
+      } catch (err) {
+        memoryStore = JSON.parse(JSON.stringify(defaultData));
+        return memoryStore;
+      }
+    }
+
+    function saveStoredData(data) {
+      memoryStore = data;
+      try {
+        localStorage.setItem('paud_cms_data', JSON.stringify(data));
+      } catch (e) {
+        console.warn('Sandboxed storage notice: Saved to runtime memory.');
+      }
+      renderWebsiteData();
+    }
+
+    function toggleMobileNav(isOpen) {
+      const navMenu = document.getElementById('navMenu');
+      const overlay = document.getElementById('navOverlay');
+      if (navMenu && overlay) {
+        if (isOpen) {
+          navMenu.classList.add('active');
+          overlay.classList.add('active');
+        } else {
+          navMenu.classList.remove('active');
+          overlay.classList.remove('active');
+        }
+      }
+    }
+
+    function navigateTo(viewId, customPageId = null) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      toggleMobileNav(false);
+
+      if (viewId === 'dynamic' && customPageId) {
+        const data = getStoredData();
+        const page = (data.pages || []).find(p => p.id.toString() === customPageId.toString());
+        if (page) {
+          safeSetText('dynamicPageTitle', page.title);
+          safeSetText('dynamicBreadcrumb', page.title);
+          const bodyEl = document.getElementById('dynamicPageBody');
+          if (bodyEl) {
+            let imgHtml = '';
+            if (page.image) {
+              imgHtml = `<img src="${page.image}" alt="${page.title}" style="width:100%; max-height:400px; object-fit:cover; border-radius: 16px; margin-bottom: 25px; box-shadow: var(--card-shadow); border: 2px solid var(--border-color);" onerror="this.style.display='none';">`;
+            }
+            bodyEl.innerHTML = imgHtml + (page.content || '');
+          }
+          const target = document.getElementById('view-dynamic');
+          if (target) target.classList.add('active');
+        }
+      } else {
+        const targetView = document.getElementById(`view-${viewId}`);
+        if (targetView) targetView.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderWebsiteData() {
+      const data = getStoredData();
+      const s = data.settings || {};
+
+      const siteName = safeGetSetting(s, 'siteName');
+      safeSetText('siteNameBrand', siteName);
+      safeSetText('footerSiteName', siteName);
+      safeSetText('copyrightSiteName', siteName);
+      safeSetText('footerDesc', safeGetSetting(s, 'footerDesc'));
+      
+      document.title = siteName + " - Portal Informasi & Pendaftaran Sekolah Islami Modern";
+
+      safeSetText('homeNewsTitle', safeGetSetting(s, 'newsSectionTitle'));
+      safeSetText('homeNewsSubtitle', safeGetSetting(s, 'newsSectionSubtitle'));
+
+      safeSetText('runningBadgeText', safeGetSetting(s, 'badgeText'));
+      const iconEl = document.getElementById('runningBadgeIcon');
+      if (iconEl) iconEl.className = safeGetSetting(s, 'badgeIcon');
+
+      safeSetText('heroBadgeText', safeGetSetting(s, 'heroBadgeText'));
+      const heroIconEl = document.getElementById('heroBadgeIcon');
+      if (heroIconEl) heroIconEl.className = safeGetSetting(s, 'heroBadgeIcon');
+
+      const gfLink = document.getElementById('ppdbGoogleFormLink');
+      if (gfLink) gfLink.href = safeGetSetting(s, 'googleFormUrl');
+
+      safeSetText('runningTextDisplay', safeGetSetting(s, 'runningText'));
+      safeSetSrc('siteLogoImg', safeGetSetting(s, 'logoUrl'));
+      safeSetSrc('footerLogoImg', safeGetSetting(s, 'logoUrl'));
+      safeSetSrc('heroBannerImg', safeGetSetting(s, 'heroBannerUrl'));
+
+      const pName = safeGetSetting(s, 'principalName');
+      const pSpeech = safeGetSetting(s, 'principalSpeech');
+      const pImg = safeGetSetting(s, 'principalImgUrl');
+
+      safeSetText('homePrincipalName', pName);
+      safeSetText('homePrincipalSpeech', pSpeech);
+      safeSetSrc('homePrincipalImg', pImg);
+
+      safeSetText('profilPrincipalName', pName);
+      safeSetText('profilPrincipalSpeech', pSpeech);
+      safeSetSrc('profilPrincipalImg', pImg);
+
+      const cAddress = safeGetSetting(s, 'contactAddress');
+      const cEmail = safeGetSetting(s, 'contactEmail');
+      const cPhone = safeGetSetting(s, 'contactPhone');
+
+      safeSetText('contactAddress', cAddress);
+      safeSetText('contactEmail', cEmail);
+      safeSetText('contactPhone', cPhone);
+
+      safeSetText('pageContactAddress', cAddress);
+      safeSetText('pageContactEmail', cEmail);
+      safeSetText('pageContactPhone', cPhone);
+
+      const badgeEl = document.getElementById('ppdbStatusBadge');
+      const submitBtn = document.getElementById('ppdbSubmitBtn');
+      if (badgeEl) {
+        if (s.ppdbStatus === 'closed') {
+          badgeEl.className = 'status-badge-closed';
+          badgeEl.innerHTML = '<i class="fas fa-times-circle"></i> Status PPDB: DITUTUP';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-lock"></i> Pendaftaran Sedang Ditutup';
+            submitBtn.style.opacity = '0.6';
+            submitBtn.style.cursor = 'not-allowed';
+          }
+        } else {
+          badgeEl.className = 'status-badge-open';
+          badgeEl.innerHTML = '<i class="fas fa-check-circle"></i> Status PPDB: DIBUKA';
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Kirim Form Pendaftaran Cepat';
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+          }
+        }
+      }
+
+      safeSetText('ppdbNoticeText', safeGetSetting(s, 'ppdbNotice'));
+
+      const brosurLink = document.getElementById('ppdbBrosurLink');
+      if (brosurLink) brosurLink.href = safeGetSetting(s, 'ppdbBrosurUrl');
+
+      const stepsContainer = document.getElementById('ppdbStepsContainer');
+      if (stepsContainer) {
+        const stepsText = safeGetSetting(s, 'ppdbSteps');
+        const lines = stepsText.split('\n').filter(l => l.trim() !== '');
+        stepsContainer.innerHTML = lines.map((line, idx) => {
+          const parts = line.split('|');
+          const title = parts[0] ? parts[0].trim() : `Langkah ${idx + 1}`;
+          const desc = parts[1] ? parts[1].trim() : '';
+          return `
+            <div class="step-item">
+              <div class="step-num">${idx + 1}</div>
+              <div>
+                <strong>${title}</strong>
+                ${desc ? `<p style="font-size: 0.88rem; color: var(--text-muted);">${desc}</p>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const syaratListEl = document.getElementById('ppdbSyaratList');
+      if (syaratListEl) {
+        const syaratLines = safeGetSetting(s, 'ppdbSyarat').split('\n').filter(l => l.trim() !== '');
+        syaratListEl.innerHTML = syaratLines.map(line => `<li>${line}</li>`).join('');
+      }
+
+      const hoursLines = safeGetSetting(s, 'operatingHours').split('\n').filter(l => l.trim() !== '');
+      const footerHoursEl = document.getElementById('footerOperatingHours');
+      const pageHoursEl = document.getElementById('pageOperatingHours');
+
+      if (footerHoursEl) footerHoursEl.innerHTML = hoursLines.map(l => `<li>${l}</li>`).join('');
+      if (pageHoursEl) pageHoursEl.innerHTML = hoursLines.map(l => `<p style="margin-bottom:4px;"><i class="far fa-clock" style="color:var(--primary); font-size:0.8rem;"></i> ${l}</p>`).join('');
+
+      const waBtn = document.getElementById('waFloatBtn');
+      if (waBtn) waBtn.href = "https://wa.me/" + safeGetSetting(s, 'waNumber');
+
+      safeSetText('currentYear', new Date().getFullYear());
+
+      renderHomeNewsPreview(data.news || []);
+      renderNewsGrid(data.news || []);
+      renderGalleryGrid(data.gallery || []);
+      renderTeachersGrid(data.teachers || []);
+      renderAlumniGrid(data.alumni || []);
+      renderFAQs(data.faqs || []);
+      renderDynamicNavLinks(data.pages || []);
+    }
+
+    function renderHomeNewsPreview(newsList) {
+      const container = document.getElementById('homeNewsPreview');
+      if (!container) return;
+      container.innerHTML = '';
+      newsList.slice(0, 3).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'news-card';
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="news-img" onerror="this.onerror=null; this.src='https://picsum.photos/seed/newsfallback/400/250';">
+          <div class="news-body">
+            <div class="news-meta"><i class="far fa-calendar"></i> ${item.date}</div>
+            <h3 class="news-title">${item.title}</h3>
+            <p class="news-excerpt">${item.content}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderNewsGrid(newsList) {
+      const container = document.getElementById('newsGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      newsList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'news-card';
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="news-img" onerror="this.onerror=null; this.src='https://picsum.photos/seed/newsfallback/400/250';">
+          <div class="news-body">
+            <div class="news-meta"><i class="far fa-calendar"></i> ${item.date}</div>
+            <h3 class="news-title">${item.title}</h3>
+            <p class="news-excerpt">${item.content}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterNews() {
+      const query = safeGetVal('newsSearchInput').toLowerCase();
+      const data = getStoredData();
+      const filtered = (data.news || []).filter(n => n.title.toLowerCase().includes(query) || n.content.toLowerCase().includes(query));
+      renderNewsGrid(filtered);
+    }
+
+    function renderGalleryGrid(galleryList) {
+      const container = document.getElementById('galleryGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      galleryList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'gallery-item';
+        card.onclick = () => openLightbox(item.image, item.title);
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" onerror="this.onerror=null; this.src='https://picsum.photos/seed/galfallback/400/300';">
+          <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const data = getStoredData();
+      const list = data.gallery || [];
+      if (category === 'all') renderGalleryGrid(list);
+      else renderGalleryGrid(list.filter(g => g.category === category));
+    }
+
+    function renderTeachersGrid(teachersList) {
+      const container = document.getElementById('teachersGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      teachersList.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'teacher-card';
+        card.innerHTML = `
+          <img src="${t.image}" alt="${t.name}" class="teacher-avatar" onerror="this.onerror=null; this.src='https://picsum.photos/seed/teacher1/200/200';">
+          <h4 class="teacher-name">${t.name}</h4>
+          <p class="teacher-role">${t.role}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAlumniGrid(alumniList) {
+      const container = document.getElementById('alumniGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!alumniList || alumniList.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color: var(--text-muted); grid-column: 1/-1;">Belum ada data alumni terdaftar.</p>';
+        return;
+      }
+      alumniList.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'alumni-card';
+        card.innerHTML = `
+          <span class="alumni-badge"><i class="fas fa-graduation-cap"></i> Lulus ${a.graduationYear}</span>
+          <img src="${a.photo}" alt="${a.name}" class="alumni-avatar" onerror="this.onerror=null; this.src='https://picsum.photos/seed/alumnipic/200/200';">
+          <h4 class="alumni-name">${a.name}</h4>
+          <p class="alumni-school"><i class="fas fa-university"></i> ${a.currentSchool}</p>
+          <p class="alumni-quote">"${a.quote || 'Bangga menjadi bagian dari madrasah ini'}"</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterAlumni() {
+      const query = safeGetVal('alumniSearchInput').toLowerCase();
+      const data = getStoredData();
+      const filtered = (data.alumni || []).filter(a => a.name.toLowerCase().includes(query) || a.currentSchool.toLowerCase().includes(query) || (a.graduationYear && a.graduationYear.includes(query)));
+      renderAlumniGrid(filtered);
+    }
+
+    function renderFAQs(faqs) {
+      const container = document.getElementById('faqAccordionDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!faqs || faqs.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color: var(--text-muted);">Belum ada daftar Tanya Jawab (FAQ).</p>';
+        return;
+      }
+      faqs.forEach((faq, index) => {
+        const item = document.createElement('div');
+        item.className = 'faq-item';
+        item.innerHTML = `
+          <div class="faq-header" onclick="toggleFAQ(${index})">
+            <span><i class="far fa-question-circle" style="color: var(--primary);"></i> ${faq.q}</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-body" id="faqBody${index}">${faq.a}</div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function toggleFAQ(index) {
+      const items = document.querySelectorAll('.faq-item');
+      if (items[index]) items[index].classList.toggle('open');
+    }
+
+    function renderDynamicNavLinks(pages) {
+      const container = document.getElementById('dynamicNavLinks');
+      if (!container) return;
+      container.innerHTML = '';
+      pages.forEach(p => {
+        const link = document.createElement('a');
+        link.className = 'nav-link';
+        link.innerText = p.title;
+        link.onclick = () => navigateTo('dynamic', p.id);
+        container.appendChild(link);
+      });
+    }
+
+    function openLightbox(imgUrl, caption) {
+      safeSetSrc('lightboxTargetImg', imgUrl);
+      safeSetText('lightboxCaption', caption);
+      const modal = document.getElementById('lightboxModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('active');
+    }
+
+    function submitPPDB(event) {
+      event.preventDefault();
+      const data = getStoredData();
+
+      if (data.settings.ppdbStatus === 'closed') {
+        showToast('Mohon maaf, pendaftaran murid/santri baru saat ini sedang DITUTUP.', 'error');
+        return;
+      }
+
+      const nama = safeGetVal('ppdbNamaAnak');
+      const ttl = safeGetVal('ppdbTTL');
+      const jk = safeGetVal('ppdbJK');
+      const ortu = safeGetVal('ppdbNamaOrtu');
+      const wa = safeGetVal('ppdbWaOrtu');
+
+      const submission = {
+        id: Date.now(),
+        nama, ttl, jk, ortu, wa,
+        date: new Date().toLocaleDateString('id-ID')
+      };
+
+      data.ppdbSubmissions.push(submission);
+      saveStoredData(data);
+
+      const msg = `Halo Admin PPDB Madrasah, Saya mendaftarkan calon siswa/santri:\n\n` +
+                  `*Nama Calon Siswa:* ${nama}\n` +
+                  `*TTL:* ${ttl}\n` +
+                  `*Jenis Kelamin:* ${jk}\n` +
+                  `*Nama Ortu/Wali:* ${ortu}\n` +
+                  `*No WA:* ${wa}`;
+      
+      window.open(`https://wa.me/${safeGetSetting(data.settings, 'waNumber')}?text=${encodeURIComponent(msg)}`, '_blank');
+      showToast('Pendaftaran berhasil disimpan!', 'success');
+      const form = document.getElementById('ppdbForm');
+      if (form) form.reset();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = safeGetVal('adminPasswordInput');
+      const data = getStoredData();
+      if (pass === safeGetSetting(data.settings, 'adminPass')) {
+        closeModal('loginModal');
+        const modal = document.getElementById('adminDashboardModal');
+        if (modal) modal.classList.add('active');
+        populateAdminFields();
+        showToast('Berhasil masuk ke Dashboard Admin', 'success');
+      } else {
+        showToast('Password Admin Salah!', 'error');
+      }
+    }
+
+    function adminLogout() {
+      closeModal('adminDashboardModal');
+      showToast('Berhasil logout dari Panel Admin', 'success');
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+    }
+
+    function populateAdminFields() {
+      const data = getStoredData();
+      const s = data.settings || {};
+
+      safeSetValue('cmsSiteName', safeGetSetting(s, 'siteName'));
+      safeSetValue('cmsFooterDesc', safeGetSetting(s, 'footerDesc'));
+      safeSetValue('cmsBadgeText', safeGetSetting(s, 'badgeText'));
+      safeSetValue('cmsBadgeIcon', safeGetSetting(s, 'badgeIcon'));
+      safeSetValue('cmsHeroBadgeText', safeGetSetting(s, 'heroBadgeText'));
+      safeSetValue('cmsHeroBadgeIcon', safeGetSetting(s, 'heroBadgeIcon'));
+      safeSetValue('cmsNewsSectionTitle', safeGetSetting(s, 'newsSectionTitle'));
+      safeSetValue('cmsNewsSectionSubtitle', safeGetSetting(s, 'newsSectionSubtitle'));
+      safeSetValue('cmsGoogleFormUrl', safeGetSetting(s, 'googleFormUrl'));
+      safeSetValue('cmsRunningText', safeGetSetting(s, 'runningText'));
+      safeSetValue('cmsSiteLogo', safeGetSetting(s, 'logoUrl'));
+      safeSetValue('cmsHeroBanner', safeGetSetting(s, 'heroBannerUrl'));
+      safeSetValue('cmsPrincipalName', safeGetSetting(s, 'principalName'));
+      safeSetValue('cmsPrincipalImg', safeGetSetting(s, 'principalImgUrl'));
+      safeSetValue('cmsPrincipalSpeech', safeGetSetting(s, 'principalSpeech'));
+      safeSetValue('cmsWaNumber', safeGetSetting(s, 'waNumber'));
+      
+      safeSetValue('cmsContactEmail', safeGetSetting(s, 'contactEmail'));
+      safeSetValue('cmsContactPhone', safeGetSetting(s, 'contactPhone'));
+      safeSetValue('cmsContactAddress', safeGetSetting(s, 'contactAddress'));
+      safeSetValue('cmsOperatingHours', safeGetSetting(s, 'operatingHours'));
+
+      safeSetValue('cmsAdminPass', safeGetSetting(s, 'adminPass'));
+
+      safeSetValue('cmsPpdbStatus', safeGetSetting(s, 'ppdbStatus'));
+      safeSetValue('cmsPpdbNotice', safeGetSetting(s, 'ppdbNotice'));
+      safeSetValue('cmsPpdbSteps', safeGetSetting(s, 'ppdbSteps'));
+      safeSetValue('cmsPpdbSyarat', safeGetSetting(s, 'ppdbSyarat'));
+      safeSetValue('cmsPpdbBrosurUrl', safeGetSetting(s, 'ppdbBrosurUrl'));
+
+      populateNewsTable(data.news || []);
+      populateGalleryTable(data.gallery || []);
+      populateTeachersTable(data.teachers || []);
+      populateAlumniTable(data.alumni || []);
+      populateFAQTable(data.faqs || []);
+      populatePagesTable(data.pages || []);
+      populatePPDBTable(data.ppdbSubmissions || []);
+    }
+
+    function saveGeneralSettings(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.settings.siteName = safeGetVal('cmsSiteName');
+      data.settings.footerDesc = safeGetVal('cmsFooterDesc');
+      data.settings.badgeText = safeGetVal('cmsBadgeText');
+      data.settings.badgeIcon = safeGetVal('cmsBadgeIcon');
+      data.settings.heroBadgeText = safeGetVal('cmsHeroBadgeText');
+      data.settings.heroBadgeIcon = safeGetVal('cmsHeroBadgeIcon');
+      data.settings.runningText = safeGetVal('cmsRunningText');
+      data.settings.logoUrl = safeGetVal('cmsSiteLogo');
+      data.settings.heroBannerUrl = safeGetVal('cmsHeroBanner');
+      data.settings.principalName = safeGetVal('cmsPrincipalName');
+      data.settings.principalImgUrl = safeGetVal('cmsPrincipalImg');
+      data.settings.principalSpeech = safeGetVal('cmsPrincipalSpeech');
+      data.settings.waNumber = safeGetVal('cmsWaNumber');
+      
+      data.settings.contactEmail = safeGetVal('cmsContactEmail');
+      data.settings.contactPhone = safeGetVal('cmsContactPhone');
+      data.settings.contactAddress = safeGetVal('cmsContactAddress');
+      data.settings.operatingHours = safeGetVal('cmsOperatingHours');
+
+      data.settings.adminPass = safeGetVal('cmsAdminPass');
+
+      saveStoredData(data);
+      showToast('Pengaturan Umum Berhasil Disimpan!', 'success');
+    }
+
+    function saveNewsHeaderSettings() {
+      const data = getStoredData();
+      data.settings.newsSectionTitle = safeGetVal('cmsNewsSectionTitle');
+      data.settings.newsSectionSubtitle = safeGetVal('cmsNewsSectionSubtitle');
+      saveStoredData(data);
+      showToast('Judul & Subtitle Seksi Berita Berhasil Disimpan!', 'success');
+    }
+
+    function savePPDBSettings(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.settings.ppdbStatus = safeGetVal('cmsPpdbStatus');
+      data.settings.ppdbNotice = safeGetVal('cmsPpdbNotice');
+      data.settings.ppdbSteps = safeGetVal('cmsPpdbSteps');
+      data.settings.ppdbSyarat = safeGetVal('cmsPpdbSyarat');
+      data.settings.ppdbBrosurUrl = safeGetVal('cmsPpdbBrosurUrl');
+      data.settings.googleFormUrl = safeGetVal('cmsGoogleFormUrl');
+
+      saveStoredData(data);
+      showToast('Pengaturan PPDB Berhasil Disimpan!', 'success');
+    }
+
+    function populateNewsTable(news) {
+      const tbody = document.getElementById('cmsNewsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      news.forEach(n => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${n.title}</td>
+            <td>${n.date}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteNews(${n.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveNewsItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.news.unshift({
+        id: Date.now(),
+        title: safeGetVal('newsTitleInput'),
+        image: safeGetVal('newsImgInput'),
+        content: safeGetVal('newsContentInput'),
+        date: new Date().toLocaleDateString('id-ID')
+      });
+      saveStoredData(data);
+      populateNewsTable(data.news);
+      showToast('Berita Berhasil Ditambahkan!', 'success');
+      e.target.reset();
+    }
+
+    function deleteNews(id) {
+      showConfirmModal('Yakin ingin menghapus berita ini?', () => {
+        const data = getStoredData();
+        data.news = data.news.filter(n => n.id.toString() !== id.toString());
+        saveStoredData(data);
+        populateNewsTable(data.news);
+        showToast('Berita berhasil dihapus', 'success');
+      });
+    }
+
+    function populateGalleryTable(gallery) {
+      const tbody = document.getElementById('cmsGalleryTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      gallery.forEach(g => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${g.title}</td>
+            <td>${g.category}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteGallery(${g.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveGalleryItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.gallery.unshift({
+        id: Date.now(),
+        title: safeGetVal('galTitleInput'),
+        image: safeGetVal('galImgInput'),
+        category: safeGetVal('galCatInput')
+      });
+      saveStoredData(data);
+      populateGalleryTable(data.gallery);
+      showToast('Foto Galeri Ditambahkan!', 'success');
+      e.target.reset();
+    }
+
+    function deleteGallery(id) {
+      showConfirmModal('Yakin ingin menghapus foto galeri ini?', () => {
+        const data = getStoredData();
+        data.gallery = data.gallery.filter(g => g.id.toString() !== id.toString());
+        saveStoredData(data);
+        populateGalleryTable(data.gallery);
+        showToast('Foto galeri berhasil dihapus', 'success');
+      });
+    }
+
+    function populateTeachersTable(teachers) {
+      const tbody = document.getElementById('cmsTeachersTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      teachers.forEach(t => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${t.name}</td>
+            <td>${t.role}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteTeacher(${t.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveTeacherItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.teachers.push({
+        id: Date.now(),
+        name: safeGetVal('teachNameInput'),
+        role: safeGetVal('teachRoleInput'),
+        image: safeGetVal('teachImgInput')
+      });
+      saveStoredData(data);
+      populateTeachersTable(data.teachers);
+      showToast('Guru Berhasil Ditambahkan!', 'success');
+      e.target.reset();
+    }
+
+    function deleteTeacher(id) {
+      showConfirmModal('Yakin ingin menghapus data guru ini?', () => {
+        const data = getStoredData();
+        data.teachers = data.teachers.filter(t => t.id.toString() !== id.toString());
+        saveStoredData(data);
+        populateTeachersTable(data.teachers);
+        showToast('Data guru berhasil dihapus', 'success');
+      });
+    }
+
+    function populateAlumniTable(alumni) {
+      const tbody = document.getElementById('cmsAlumniTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      (alumni || []).forEach(a => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${a.name}</strong></td>
+            <td>${a.graduationYear}</td>
+            <td>${a.currentSchool}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteAlumni(${a.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveAlumniItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      if (!data.alumni) data.alumni = [];
+      data.alumni.unshift({
+        id: Date.now(),
+        name: safeGetVal('alumniNameInput'),
+        graduationYear: safeGetVal('alumniYearInput'),
+        currentSchool: safeGetVal('alumniSchoolInput'),
+        photo: safeGetVal('alumniPhotoInput'),
+        quote: safeGetVal('alumniQuoteInput')
+      });
+      saveStoredData(data);
+      populateAlumniTable(data.alumni);
+      showToast('Data Alumni Berhasil Ditambahkan!', 'success');
+      e.target.reset();
+    }
+
+    function deleteAlumni(id) {
+      showConfirmModal('Yakin ingin menghapus data alumni ini?', () => {
+        const data = getStoredData();
+        data.alumni = data.alumni.filter(a => a.id.toString() !== id.toString());
+        saveStoredData(data);
+        populateAlumniTable(data.alumni);
+        showToast('Data alumni berhasil dihapus', 'success');
+      });
+    }
+
+    function populateFAQTable(faqs) {
+      const tbody = document.getElementById('cmsFAQTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      (faqs || []).forEach((faq, index) => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${faq.q}</strong></td>
+            <td>${faq.a}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteFAQ(${index})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveFAQItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      if (!data.faqs) data.faqs = [];
+      data.faqs.push({
+        q: safeGetVal('faqQuestionInput'),
+        a: safeGetVal('faqAnswerInput')
+      });
+      saveStoredData(data);
+      populateFAQTable(data.faqs);
+      showToast('Tanya Jawab (FAQ) Berhasil Ditambahkan!', 'success');
+      e.target.reset();
+    }
+
+    function deleteFAQ(index) {
+      showConfirmModal('Yakin ingin menghapus FAQ ini?', () => {
+        const data = getStoredData();
+        if (data.faqs && data.faqs[index]) {
+          data.faqs.splice(index, 1);
+          saveStoredData(data);
+          populateFAQTable(data.faqs);
+          showToast('FAQ berhasil dihapus', 'success');
+        }
+      });
+    }
+
+    function handlePageImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Perhatian: Ukuran file sebaiknya di bawah 2MB agar penyimpanan lancar', 'error');
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const base64Url = event.target.result;
+        safeSetValue('pageImageInput', base64Url);
+        updatePageImagePreview();
+        showToast('Gambar berhasil diunggah!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePageImagePreview() {
+      const url = safeGetVal('pageImageInput');
+      const box = document.getElementById('pageImagePreviewBox');
+      const img = document.getElementById('pageImagePreview');
+      if (url && url.trim() !== '') {
+        if (img) img.src = url;
+        if (box) box.style.display = 'block';
+      } else {
+        if (box) box.style.display = 'none';
+      }
+    }
+
+    function insertImageToPageContent() {
+      const fileInput = document.getElementById('contentImageFileInput');
+      if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+        showToast('Pilih file gambar yang ingin disisipkan terlebih dahulu!', 'error');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Url = e.target.result;
+        const imgHtml = `<img src="${base64Url}" style="max-width:100%; border-radius:12px; margin: 15px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">`;
+        const textarea = document.getElementById('pageContentInput');
+        if (textarea) {
+          textarea.value += '\n' + imgHtml;
+          showToast('Tag Gambar berhasil disisipkan ke textarea konten!', 'success');
+          fileInput.value = '';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function populatePagesTable(pages) {
+      const tbody = document.getElementById('cmsPagesTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      pages.forEach(p => {
+        const hasImg = p.image ? `<img src="${p.image}" style="width:45px; height:35px; object-fit:cover; border-radius:4px;" onerror="this.style.display='none';">` : '<span style="color:var(--text-muted); font-size:0.8rem;">Tanpa Sampul</span>';
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${p.title}</strong></td>
+            <td>${hasImg}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deletePage('${p.id}')">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveDynamicPage(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      const pageId = Date.now().toString();
+      const title = safeGetVal('pageTitleInput');
+      const image = safeGetVal('pageImageInput');
+      const content = safeGetVal('pageContentInput');
+
+      if (!data.pages) data.pages = [];
+      data.pages.push({
+        id: pageId,
+        title: title,
+        image: image || '',
+        content: content
+      });
+
+      saveStoredData(data);
+      populatePagesTable(data.pages);
+      showToast('Halaman Baru Berhasil Dibuat!', 'success');
+      e.target.reset();
+
+      const box = document.getElementById('pageImagePreviewBox');
+      if (box) box.style.display = 'none';
+    }
+
+    function deletePage(id) {
+      showConfirmModal('Yakin ingin menghapus halaman kustom ini?', () => {
+        const data = getStoredData();
+        data.pages = data.pages.filter(p => p.id.toString() !== id.toString());
+        saveStoredData(data);
+        populatePagesTable(data.pages);
+        showToast('Halaman kustom berhasil dihapus', 'success');
+      });
+    }
+
+    function populatePPDBTable(list) {
+      const tbody = document.getElementById('cmsPPDBTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      list.forEach(item => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.nama}</td>
+            <td>${item.ttl}</td>
+            <td>${item.jk}</td>
+            <td>${item.ortu}</td>
+            <td>${item.wa}</td>
+            <td>${item.date}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function clearPPDBData() {
+      showConfirmModal('Yakin ingin menghapus SELURUH data PPDB?', () => {
+        const data = getStoredData();
+        data.ppdbSubmissions = [];
+        saveStoredData(data);
+        populatePPDBTable([]);
+        showToast('Seluruh data PPDB berhasil dibersihkan', 'success');
+      });
+    }
+
+    function exportDataJSON() {
+      try {
+        const data = getStoredData();
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", "backup_madrasah_cms_" + Date.now() + ".json");
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        showToast('Data backup berhasil diunduh!', 'success');
+      } catch (err) {
+        showToast('Gagal melakukan ekspor data', 'error');
+      }
+    }
+
+    function importDataJSON() {
+      const fileInput = document.getElementById('jsonFileInput');
+      if (!fileInput || fileInput.files.length === 0) {
+        showToast('Pilih file JSON terlebih dahulu!', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          saveStoredData(imported);
+          showToast('Data website berhasil di-restore!', 'success');
+          setTimeout(() => location.reload(), 800);
+        } catch(err) {
+          showToast('File JSON tidak valid!', 'error');
+        }
+      };
+      reader.readAsText(fileInput.files[0]);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const adminBtn = document.getElementById('openAdminLoginBtn');
+      if (adminBtn) {
+        adminBtn.onclick = () => {
+          const modal = document.getElementById('loginModal');
+          if (modal) modal.classList.add('active');
+        };
+      }
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.onclick = () => {
+          const currentTheme = document.body.getAttribute('data-theme');
+          if (currentTheme === 'dark') {
+            document.body.removeAttribute('data-theme');
+            safeSetText('themeText', 'Dark');
+            themeBtn.querySelector('i').className = 'fas fa-moon';
+          } else {
+            document.body.setAttribute('data-theme', 'dark');
+            safeSetText('themeText', 'Light');
+            themeBtn.querySelector('i').className = 'fas fa-sun';
+          }
+        };
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const clockEl = document.getElementById('digitalClock');
+        if (clockEl) clockEl.innerHTML = `<i class="far fa-clock"></i> ${hours}:${mins}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      window.onscroll = () => {
+        const btt = document.getElementById('backToTopBtn');
+        if (btt) {
+          if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            btt.classList.add('show');
+          } else {
+            btt.classList.remove('show');
+          }
+        }
+      };
+
+      renderWebsiteData();
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
